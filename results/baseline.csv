@@ -1,0 +1,3 @@
+scenario,planned_path_m,detour_waypoints,panel,x_m,y_m,height_m,status,reason,approaches,repositions,wall_seconds,max_button_travel_mm,collision_events
+baseline,1.218,0,a,1.4,-0.65,0.235,pressed,,1,0,21.924,14.36,0
+baseline,3.681,3,b,2.4,0.65,0.28,pressed,,1,0,57.758,14.83,0

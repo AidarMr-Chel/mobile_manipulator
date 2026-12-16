@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# ROS 2 / colcon
+/build/
+/install/
+/log/
+
+# Local simulation outputs
+/demo-results/
+/run-????????/
+*.log
+
+# Local settings
+/.aws/
+/.codex/
+/.agents/
+/.env

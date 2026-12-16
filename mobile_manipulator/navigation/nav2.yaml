@@ -1,0 +1,111 @@
+/**:
+  ros__parameters:
+    use_sim_time: true
+    enable_stamped_cmd_vel: false
+controller_server:
+  ros__parameters:
+    controller_frequency: 12.0
+    controller_plugins: [FollowPath]
+    goal_checker_plugins: [goal_checker]
+    progress_checker_plugins: [progress_checker]
+    progress_checker:
+      plugin: nav2_controller::SimpleProgressChecker
+      required_movement_radius: 0.12
+      movement_time_allowance: 20.0
+    goal_checker:
+      plugin: nav2_controller::SimpleGoalChecker
+      xy_goal_tolerance: 0.065
+      yaw_goal_tolerance: 0.06
+    FollowPath:
+      plugin: nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+      desired_linear_vel: 0.19
+      regulated_linear_scaling_min_speed: 0.10
+      lookahead_dist: 0.30
+      rotate_to_heading_angular_vel: 0.8
+      transform_tolerance: 0.4
+      use_collision_detection: true
+      cost_scaling_dist: 0.26
+      inflation_cost_scaling_factor: 16.0
+planner_server:
+  ros__parameters:
+    planner_plugins: [GridBased]
+    GridBased:
+      plugin: nav2_navfn_planner::NavfnPlanner
+      tolerance: 0.08
+      allow_unknown: true
+      use_astar: true
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      global_frame: odom
+      robot_base_frame: base_footprint
+      rolling_window: true
+      width: 4
+      height: 4
+      resolution: 0.05
+      # Envelope of the chassis, wheels and folded arm in base_footprint (metres).
+      footprint: "[[0.16, 0.155], [-0.20, 0.155], [-0.20, -0.155], [0.16, -0.155]]"
+      footprint_padding: 0.015
+      update_frequency: 8.0
+      publish_frequency: 3.0
+      transform_tolerance: 0.4
+      plugins: [obstacles, inflation]
+      obstacles:
+        plugin: nav2_costmap_2d::ObstacleLayer
+        observation_sources: scan
+        scan:
+          topic: /scan
+          data_type: LaserScan
+          max_obstacle_height: 1.0
+          marking: true
+          clearing: true
+          inf_is_valid: true
+          obstacle_min_range: 0.21
+          obstacle_max_range: 6.0
+          raytrace_max_range: 8.0
+      inflation:
+        plugin: nav2_costmap_2d::InflationLayer
+        inflation_radius: 0.28
+        cost_scaling_factor: 16.0
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      global_frame: map
+      robot_base_frame: base_footprint
+      resolution: 0.05
+      # Envelope of the chassis, wheels and folded arm in base_footprint (metres).
+      footprint: "[[0.16, 0.155], [-0.20, 0.155], [-0.20, -0.155], [0.16, -0.155]]"
+      footprint_padding: 0.015
+      track_unknown_space: true
+      update_frequency: 4.0
+      publish_frequency: 2.0
+      transform_tolerance: 0.4
+      plugins: [static_map, obstacles, inflation]
+      static_map:
+        plugin: nav2_costmap_2d::StaticLayer
+        map_subscribe_transient_local: true
+      obstacles:
+        plugin: nav2_costmap_2d::ObstacleLayer
+        observation_sources: scan
+        scan:
+          topic: /scan
+          data_type: LaserScan
+          max_obstacle_height: 1.0
+          marking: true
+          clearing: true
+          inf_is_valid: true
+          obstacle_min_range: 0.21
+          obstacle_max_range: 6.0
+          raytrace_max_range: 8.0
+      inflation:
+        plugin: nav2_costmap_2d::InflationLayer
+        inflation_radius: 0.28
+        cost_scaling_factor: 16.0
+bt_navigator:
+  ros__parameters:
+    global_frame: map
+    robot_base_frame: base_footprint
+    odom_topic: /odom
+    navigators: [navigate_to_pose]
+    navigate_to_pose:
+      plugin: nav2_bt_navigator::NavigateToPoseNavigator

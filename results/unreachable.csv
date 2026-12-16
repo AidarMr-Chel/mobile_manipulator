@@ -1,0 +1,3 @@
+scenario,planned_path_m,detour_waypoints,panel,x_m,y_m,height_m,status,reason,approaches,repositions,wall_seconds,max_button_travel_mm,collision_events
+unreachable,0.0,0,a,1.4,0.7,0.65,unreachable,No reachable collision-free approach,0,0,0.0,0.0,0
+unreachable,1.827,1,b,2.05,-0.65,0.255,pressed,,1,0,30.546,14.6,0

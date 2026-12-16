@@ -1,0 +1,7 @@
+scenario,planned_path_m,detour_waypoints,panel,x_m,y_m,height_m,status,reason,approaches,repositions,wall_seconds,max_button_travel_mm,collision_events
+shifted,2.04,1,a,1.8,0.8,0.305,pressed,,1,0,35.408,14.16,0
+shifted,0.0,0,high,2.15,-0.1,0.72,unreachable,No reachable collision-free approach,0,0,0.0,0.0,0
+shifted,3.03,2,b,1.15,-0.85,0.21,pressed,,1,0,52.437,14.27,0
+shifted,2.323,3,c,2.8,-1.65,0.26,pressed,,1,0,43.03,14.02,0
+shifted,2.364,2,d,3.95,-0.7,0.29,pressed,,1,0,43.597,14.68,0
+shifted,2.072,4,e,4.26,1.05,0.27,pressed,,1,0,49.863,14.27,0
